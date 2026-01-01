@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Password - Dandee</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            max-width: 400px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            color: #333;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .password-input-wrapper {
+            position: relative;
+        }
+        
+        input[type="password"],
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 45px 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="password"]:focus,
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            padding: 5px;
+            color: #666;
+        }
+        
+        .password-requirements {
+            margin-top: 8px;
+            padding: 12px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #666;
+        }
+        
+        .password-requirements ul {
+            margin: 5px 0 0 20px;
+            padding: 0;
+        }
+        
+        .password-requirements li {
+            margin: 3px 0;
+        }
+        
+        .password-requirements li.valid {
+            color: #4CAF50;
+        }
+        
+        .reset-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            margin-top: 10px;
+        }
+        
+        .reset-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .reset-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        
+        .reset-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .success-message {
+            text-align: center;
+            display: none;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        .checkmark {
+            color: #4CAF50;
+            font-size: 60px;
+            margin-bottom: 20px;
+            animation: scaleIn 0.5s ease-out;
+        }
+        
+        @keyframes scaleIn {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        .info-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            border-radius: 5px;
+            text-align: left;
+            font-size: 14px;
+            color: #1565c0;
+        }
+        
+        .open-app-btn {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            padding: 16px 40px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+            margin-top: 15px;
+        }
+        
+        .open-app-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 0.6s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">🏠</div>
+        
+        <!-- Reset Password Form -->
+        <div id="resetForm">
+            <h1>Reset Password</h1>
+            <p class="subtitle">
+                Enter your new password below
+            </p>
+            
+            <div class="error-message" id="errorMessage"></div>
+            
+            <form id="passwordForm" onsubmit="handleResetPassword(event)">
+                <div class="form-group">
+                    <label for="password">New Password</label>
+                    <div class="password-input-wrapper">
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            placeholder="Enter new password"
+                            required
+                            minlength="8"
+                            oninput="validatePasswords()"
+                        />
+                        <button type="button" class="toggle-password" onclick="togglePasswordVisibility('password')">
+                            👁️
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="password-input-wrapper">
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirmPassword" 
+                            placeholder="Confirm new password"
+                            required
+                            minlength="8"
+                            oninput="validatePasswords()"
+                        />
+                        <button type="button" class="toggle-password" onclick="togglePasswordVisibility('confirmPassword')">
+                            👁️
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="password-requirements">
+                    <strong>Password requirements:</strong>
+                    <ul>
+                        <li id="req-length">At least 8 characters</li>
+                        <li id="req-match">Passwords match</li>
+                    </ul>
+                </div>
+                
+                <button type="submit" class="reset-btn" id="resetBtn">
+                    Reset Password
+                </button>
+            </form>
+        </div>
+        
+        <!-- Success Message -->
+        <div id="successMessage" class="success-message">
+            <div class="checkmark">✅</div>
+            <h1>Password Reset!</h1>
+            <p class="subtitle">
+                Your password has been successfully updated.
+            </p>
+            
+            <button class="open-app-btn" onclick="openApp()">
+                📱 Open Dandee App
+            </button>
+            
+            <div class="info-box">
+                💡 You can now log in with your new password
+            </div>
+        </div>
+    </div>
+    
+    <!-- Supabase JS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <script>
+        // Initialize Supabase client
+        const SUPABASE_URL = 'https://ztvrjnborprzzbeilicr.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp0dnJqbmJvcnByenpiZWlsaWNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTI0MzAwMzQsImV4cCI6MjA2ODAwNjAzNH0.pqu3ySMvc62BxLk4_ximauTC52CekcOCUGEBLuOecYE';
+        
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+            auth: {
+                storage: localStorage,
+                persistSession: true,
+                autoRefreshToken: true,
+                detectSessionInUrl: true,
+                flowType: 'pkce'
+            }
+        });
+        
+        console.log('🔐 Reset password page loaded');
+        
+        // Check if we have a valid session from the reset link
+        async function checkSession() {
+            try {
+                const { data: { session }, error } = await supabase.auth.getSession();
+                
+                if (error) {
+                    console.error('Session error:', error);
+                    showError('Invalid or expired reset link. Please request a new password reset.');
+                    return false;
+                }
+                
+                if (!session) {
+                    console.error('No session found');
+                    showError('Invalid or expired reset link. Please request a new password reset.');
+                    return false;
+                }
+                
+                console.log('✅ Valid session found');
+                return true;
+            } catch (err) {
+                console.error('Error checking session:', err);
+                showError('An error occurred. Please try again.');
+                return false;
+            }
+        }
+        
+        // Validate passwords in real-time
+        function validatePasswords() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Check length requirement
+            const lengthReq = document.getElementById('req-length');
+            if (password.length >= 8) {
+                lengthReq.classList.add('valid');
+            } else {
+                lengthReq.classList.remove('valid');
+            }
+            
+            // Check match requirement
+            const matchReq = document.getElementById('req-match');
+            if (password && confirmPassword && password === confirmPassword) {
+                matchReq.classList.add('valid');
+            } else {
+                matchReq.classList.remove('valid');
+            }
+        }
+        
+        // Toggle password visibility
+        function togglePasswordVisibility(fieldId) {
+            const field = document.getElementById(fieldId);
+            if (field.type === 'password') {
+                field.type = 'text';
+            } else {
+                field.type = 'password';
+            }
+        }
+        
+        // Show error message
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.textContent = message;
+            errorDiv.classList.add('show');
+        }
+        
+        // Hide error message
+        function hideError() {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.classList.remove('show');
+        }
+        
+        // Handle password reset
+        async function handleResetPassword(event) {
+            event.preventDefault();
+            hideError();
+            
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const resetBtn = document.getElementById('resetBtn');
+            
+            // Validate passwords
+            if (password.length < 8) {
+                showError('Password must be at least 8 characters long');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showError('Passwords do not match');
+                return;
+            }
+            
+            // Disable button and show loading
+            resetBtn.disabled = true;
+            resetBtn.innerHTML = '<span class="loading-spinner"></span>Resetting Password...';
+            
+            try {
+                console.log('🔐 Attempting to update password...');
+                
+                // Update the user's password
+                const { data, error } = await supabase.auth.updateUser({
+                    password: password
+                });
+                
+                if (error) {
+                    console.error('Password update error:', error);
+                    throw error;
+                }
+                
+                console.log('✅ Password updated successfully');
+                
+                // Show success message
+                document.getElementById('resetForm').style.display = 'none';
+                document.getElementById('successMessage').classList.add('show');
+                
+                // Auto-redirect to app after 3 seconds
+                setTimeout(() => {
+                    openApp();
+                }, 3000);
+                
+            } catch (err) {
+                console.error('Error resetting password:', err);
+                showError(err.message || 'Failed to reset password. Please try again.');
+                resetBtn.disabled = false;
+                resetBtn.innerHTML = 'Reset Password';
+            }
+        }
+        
+        // Open the Dandee app
+        function openApp() {
+            console.log('Attempting to open Dandee app...');
+            
+            // Try to open the app with deep link
+            window.location.href = 'dandee://auth/password-reset';
+            
+            // Fallback message after 2 seconds if app didn't open
+            setTimeout(function() {
+                console.log('If app did not open, user should open manually');
+                // Optionally show a message to open manually
+            }, 2000);
+        }
+        
+        // Check session on page load
+        window.addEventListener('load', async () => {
+            const isValid = await checkSession();
+            if (!isValid) {
+                // Disable the form if session is invalid
+                document.getElementById('passwordForm').style.opacity = '0.5';
+                document.getElementById('passwordForm').style.pointerEvents = 'none';
+            }
+        });
+        
+        console.log('🔐 Reset password script initialized');
+    </script>
+</body>
+</html>
